@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swalath Counter</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQYuxc6yoB4fvDad8v_BUrcPXx1r9IO7Gau6yeRIG4cGN6jD-mXI9Etsb088KYbZfHyLZYy-qC3A5GEo7ATaEoCXg83BvCoUNJ5rzlXIg') no-repeat center center/cover;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .container {
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+  }
+  button { padding: 10px 20px; margin: 5px; border-radius: 10px; cursor: pointer; }
+  input { padding: 8px; width: 80px; border-radius: 5px; }
+</style>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<div class="container">
+<header style="margin-top:20px; font-size: 12px; color:#ccc;">
+    "إِنَّ ٱللَّهَ وَمَلَـٰٓئِكَتَهُۥ يُصَلُّونَ عَلَى ٱلنَّبِىِّ ۚ يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ صَلُّوا۟ عَلَيْهِ وَسَلِّمُوا۟ تَسْلِيمًا" (Qur’an 33:56)
+  </header>
+  <h1>🌙 Milad-un-Nabi ﷺ Swalath Counter</h1>
+
+  <h2 id="count" style="font-size: 50px; color: #4ade80;">0</h2>
+
+  <button onclick="addOne()">+1 Swalath</button><br>
+  <input type="number" id="manual" placeholder="Enter number">
+  <button onclick="addManual()">Add</button>
+
+  <footer style="margin-top:20px; font-size: 12px; color:#ccc;">
+    SKSSF HYDERABAD CHAPTER
+  </footer>
+</div>
+
+<script>
+  // Firebase config (demo)
+  const firebaseConfig = {
+    apiKey: "DEMO_API_KEY",
+    authDomain: "demo-project.firebaseapp.com",
+    databaseURL: "https://demo-project-default-rtdb.firebaseio.com",
+    projectId: "demo-project",
+    storageBucket: "demo-project.appspot.com",
+    messagingSenderId: "1234567890",
+    appId: "1:1234567890:web:abcdef123456"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const countRef = db.ref('swalathCount');
+
+  // Update counter in real-time
+  countRef.on('value', snapshot => {
+    const val = snapshot.val() || 0;
+    document.getElementById('count').innerText = val;
+  });
+
+  function addOne() {
+    countRef.transaction(current => (current || 0) + 1);
+  }
+
+  function addManual() {
+    const num = parseInt(document.getElementById('manual').value);
+    if (!isNaN(num) && num > 0) {
+      countRef.transaction(current => (current || 0) + num);
+      document.getElementById('manual').value = '';
+    }
+  }
+</script>
+</body>
+</html>
